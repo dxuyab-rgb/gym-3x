@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0F1115" />
+  <title>GYM 3X · Rutinas & Pesos</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0F1115',
+            card: '#171A21',
+            border: '#262B36',
+            gold: '#D4AF37',
+            emeraldGym: '#22C55E',
+            ink: '#F5F7FA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       ESTILOS BASE MOBILE-FIRST
+       ========================================================= */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    html, body {
+      background-color: #0F1115;
+      color: #F5F7FA;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overscroll-behavior-y: none;
+      margin: 0;
+      padding: 0;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Evitar zoom en iOS al enfocar inputs */
+    input, select, textarea {
+      font-size: 16px;
+    }
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+    /* Safe area para bottom bar en celulares con barra de gestos */
+    .pb-safe {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .pt-safe {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+
+    /* =========================================================
+       20 ANIMACIONES SVG ÚNICAS (@keyframes)
+       ========================================================= */
+    /* 1. Pecho plano */
+    .k-pecho-plano { animation: kPechoPlano 2.2s ease-in-out infinite; }
+    @keyframes kPechoPlano { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+    /* 2. Pecho declinado */
+    .k-pecho-declinado { animation: kPechoDeclinado 2.2s ease-in-out infinite; }
+    @keyframes kPechoDeclinado { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(4px, -20px); } }
+
+    /* 3. Polea cruzada */
+    .k-polea-l { transform-origin: 36px 38px; animation: kPoleaL 2.4s ease-in-out infinite; }
+    .k-polea-r { transform-origin: 64px 38px; animation: kPoleaR 2.4s ease-in-out infinite; }
+    @keyframes kPoleaL { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-32deg); } }
+    @keyframes kPoleaR { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(32deg); } }
+
+    /* 4. Bíceps barra */
+    .k-biceps-barra { transform-origin: 50px 52px; animation: kBicepsBarra 2s ease-in-out infinite; }
+    @keyframes kBicepsBarra { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-88deg); } }
+
+    /* 5. Martillo */
+    .k-martillo-r { transform-origin: 54px 52px; animation: kMartillo 2.1s ease-in-out infinite; }
+    .k-martillo-l { transform-origin: 46px 52px; animation: kMartillo 2.1s ease-in-out infinite 1.05s; }
+    @keyframes kMartillo { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-86deg); } }
+
+    /* 6. Martillo rotación */
+    .k-martillo-rot { transform-origin: 50px 52px; animation: kMartilloRot 2.2s ease-in-out infinite; }
+    .k-rot-arrow { animation: kRotArrow 2.2s ease-in-out infinite; }
+    @keyframes kMartilloRot { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-88deg); } }
+    @keyframes kRotArrow { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+
+    /* 7. Gemelos prensa */
+    .k-gemelos-prensa { animation: kGemelosPrensa 1.8s ease-in-out infinite; }
+    @keyframes kGemelosPrensa { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(7px, -7px); } }
+
+    /* 8. Gemelo de pie */
+    .k-gemelo-pie { animation: kGemeloPie 1.8s ease-in-out infinite; }
+    @keyframes kGemeloPie { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    /* 9. Prensa 45° */
+    .k-prensa-sled { animation: kPrensaSled 2.4s ease-in-out infinite; }
+    @keyframes kPrensaSled { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(16px, -15px); } }
+
+    /* 10. Cuádriceps */
+    .k-cuadriceps { transform-origin: 54px 56px; animation: kCuadriceps 2.2s ease-in-out infinite; }
+    @keyframes kCuadriceps { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-76deg); } }
+
+    /* 11. Flexora */
+    .k-flexora { transform-origin: 60px 58px; animation: kFlexora 2.2s ease-in-out infinite; }
+    @keyframes kFlexora { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-88deg); } }
+
+    /* 12. Hombros barra palmas adelante */
+    .k-hombros-barra { animation: kHombrosBarra 2.2s ease-in-out infinite; }
+    @keyframes kHombrosBarra { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+    /* 13. Vuelos laterales */
+    .k-vuelos-l { transform-origin: 42px 36px; animation: kVuelosL 2.2s ease-in-out infinite; }
+    .k-vuelos-r { transform-origin: 58px 36px; animation: kVuelosR 2.2s ease-in-out infinite; }
+    @keyframes kVuelosL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(78deg); } }
+    @keyframes kVuelosR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-78deg); } }
+
+    /* 14. Posteriores de hombros */
+    .k-posteriores { transform-origin: 58px 40px; animation: kPosteriores 2.2s ease-in-out infinite; }
+    @keyframes kPosteriores { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-68deg); } }
+
+    /* 15. Espalda en banco con barra */
+    .k-espalda-barra { animation: kEspaldaBarra 2.1s ease-in-out infinite; }
+    @keyframes kEspaldaBarra { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+
+    /* 16. Espalda en banco con mancuernas y brazos abiertos */
+    .k-espalda-abiertos-l { transform-origin: 46px 46px; animation: kEspaldaAbiertosL 2.2s ease-in-out infinite; }
+    .k-espalda-abiertos-r { transform-origin: 54px 46px; animation: kEspaldaAbiertosR 2.2s ease-in-out infinite; }
+    @keyframes kEspaldaAbiertosL { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(62deg); } }
+    @keyframes kEspaldaAbiertosR { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-62deg); } }
+
+    /* 17. Polea alta muñeca a la cara (Face Pull) */
+    .k-facepull { animation: kFacePull 2.1s ease-in-out infinite; }
+    @keyframes kFacePull { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+
+    /* 18. Tríceps francés acostado mancuerna */
+    .k-frances-acostado { transform-origin: 38px 42px; animation: kFrancesAcostado 2.1s ease-in-out infinite; }
+    @keyframes kFrancesAcostado { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-82deg); } }
+
+    /* 19. Trasnuca 1 mano cruzado */
+    .k-trasnuca { transform-origin: 58px 24px; animation: kTrasnuca 2.2s ease-in-out infinite; }
+    @keyframes kTrasnuca { 0%, 100% { transform: rotate(-105deg); } 50% { transform: rotate(0deg); } }
+
+    /* 20. Francés en polea */
+    .k-frances-polea { transform-origin: 54px 30px; animation: kFrancesPolea 2.1s ease-in-out infinite; }
+    @keyframes kFrancesPolea { 0%, 100% { transform: rotate(-65deg); } 50% { transform: rotate(22deg); } }
+
+    /* 21. Espalda en remo (remo sentado en máquina/polea baja) */
+    .k-espalda-remo { animation: kEspaldaRemo 2.1s ease-in-out infinite; }
+    @keyframes kEspaldaRemo { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+
+    /* 22. Espalda con polea alta (jalón al pecho) */
+    .k-espalda-polea-alta { animation: kEspaldaPoleaAlta 2.1s ease-in-out infinite; }
+    @keyframes kEspaldaPoleaAlta { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(28px); } }
+    .k-polea-alta-cable { transform-origin: 50px 14px; animation: kPoleaAltaCable 2.1s ease-in-out infinite; }
+    @keyframes kPoleaAltaCable { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(3.333); } }
+
+    /* Pulso de temporizador al terminar */
+    @keyframes timerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0.35); }
+    }
+    .timer-finished {
+      animation: timerPulse 0.7s ease-in-out 4;
+      border-color: #D4AF37 !important;
+    }
+  </style>
+</head>
+<body class="bg-bg text-ink min-h-screen antialiased selection:bg-gold/30 selection:text-gold">
+
+  <!-- Contenedor Mobile-First (max-w 480px centrado en desktop, 100% en móvil) -->
+  <div class="w-full max-w-[480px] mx-auto min-h-screen bg-bg relative flex flex-col border-x border-border/40">
+
+    <!-- =========================================================
+         HEADER SUPERIOR FIJO
+         ========================================================= -->
+    <header class="sticky top-0 z-30 bg-bg/95 backdrop-blur-md border-b border-border px-4 pt-safe pb-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Marca -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold tracking-tight leading-none text-ink">GYM <span class="text-gold">3X</span></h1>
+            <p id="headerSubtitle" class="text-[11px] text-slate-400 mt-0.5">Día 1 · Pecho, Bíceps y Gemelos</p>
+          </div>
+        </div>
+
+        <!-- Selector de Perfil Activo -->
+        <button
+          id="openProfileModalBtn"
+          class="min-h-[44px] px-3 py-1.5 rounded-xl bg-card border border-border hover:border-gold active:scale-95 transition flex items-center gap-2 max-w-[165px]"
+          aria-label="Cambiar perfil"
+        >
+          <span id="activeProfileAvatar" class="w-6 h-6 rounded-lg text-[11px] font-extrabold text-bg flex items-center justify-center shrink-0">AG</span>
+          <span id="activeProfileName" class="text-xs font-bold text-ink truncate">Agustin</span>
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de progreso del día (visible solo en Día 1, 2, 3) -->
+      <div id="dayProgressWrapper" class="mt-3">
+        <div class="flex items-center justify-between text-[11px] mb-1.5">
+          <span id="dayProgressLabel" class="font-semibold text-slate-300 tabular-nums">0 / 32 series completadas</span>
+          <span id="dayProgressPct" class="font-bold text-gold tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-card rounded-full overflow-hidden border border-border/60">
+          <div id="dayProgressBar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         CONTENIDO PRINCIPAL (FILTROS + EJERCICIOS / HISTORIAL)
+         ========================================================= -->
+    <main class="flex-1 px-4 pt-3 pb-28">
+      <!-- Controles del día: filtros de grupo muscular -->
+      <div id="dayControls" class="mb-3">
+        <div id="muscleFilters" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      </div>
+
+      <!-- Contenedor dinámico de tarjetas o vista de historial -->
+      <div id="viewContainer" class="space-y-3"></div>
+    </main>
+
+    <!-- Botón flotante de temporizador de descanso -->
+    <button
+      id="timerFabBtn"
+      class="fixed bottom-[76px] right-4 z-30 min-h-[44px] px-3.5 rounded-full bg-card/95 backdrop-blur-md border border-gold/50 text-gold shadow-xl flex items-center gap-2 active:scale-95 transition"
+      aria-label="Abrir temporizador de descanso"
+    >
+      <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="8" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4l2.5 1.5M9 2h6" />
+      </svg>
+      <span id="timerFabText" class="text-xs font-extrabold tabular-nums">Descanso</span>
+    </button>
+
+    <!-- =========================================================
+         BARRA DE NAVEGACIÓN INFERIOR FIJA (MOBILE-FIRST)
+         ========================================================= -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-bg/95 backdrop-blur-md border-t border-border px-2 pt-2 pb-safe">
+      <div class="grid grid-cols-4 gap-1.5">
+        <button data-tab="day1" class="nav-tab min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition active:scale-95">
+          <span class="text-xs font-extrabold leading-none">Día 1</span>
+          <span class="text-[10px] opacity-80 leading-none">Pecho · Bíc</span>
+        </button>
+        <button data-tab="day2" class="nav-tab min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition active:scale-95">
+          <span class="text-xs font-extrabold leading-none">Día 2</span>
+          <span class="text-[10px] opacity-80 leading-none">Homb · Pier</span>
+        </button>
+        <button data-tab="day3" class="nav-tab min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition active:scale-95">
+          <span class="text-xs font-extrabold leading-none">Día 3</span>
+          <span class="text-[10px] opacity-80 leading-none">Esp · Tríc</span>
+        </button>
+        <button data-tab="history" class="nav-tab min-h-[48px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-400 transition active:scale-95">
+          <span class="text-xs font-extrabold leading-none">Historial</span>
+          <span class="text-[10px] opacity-80 leading-none">PRs · Logs</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PERFILES FIJOS
+       ========================================================= -->
+  <div id="profileModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[460px] bg-card border border-border rounded-t-3xl sm:rounded-3xl max-h-[90vh] overflow-y-auto p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-lg font-extrabold text-ink">Elegí tu perfil</h2>
+          <p class="text-xs text-slate-400">Tus pesos e historial son 100% independientes.</p>
+        </div>
+        <button id="closeProfileModalBtn" class="min-w-[44px] min-h-[44px] rounded-xl bg-bg border border-border flex items-center justify-center text-slate-400 hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Lista de los 3 perfiles fijos -->
+      <div id="profilesList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: ANIMACIÓN AMPLIADA + TIPS + EDITAR SERIES/REPS
+       ========================================================= -->
+  <div id="exerciseModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[460px] bg-card border border-border rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <span id="exModalMuscle" class="text-[11px] font-bold uppercase tracking-wider text-gold">Pecho</span>
+          <h3 id="exModalTitle" class="text-lg font-extrabold text-ink leading-tight mt-0.5">Pecho plano</h3>
+          <p id="exModalScheme" class="text-xs text-slate-400 mt-0.5">2x10 · 1x8 · 1x6</p>
+        </div>
+        <button id="closeExerciseModalBtn" class="min-w-[44px] min-h-[44px] rounded-xl bg-bg border border-border flex items-center justify-center text-slate-400 hover:text-ink shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Selector de variante (visible solo en slots con variantes) -->
+      <div id="exModalVariantBox" class="hidden mb-4 bg-gold/10 border border-gold/30 rounded-2xl p-3 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-gold">Ejercicio personalizado</div>
+          <div id="exModalVariantSub" class="text-xs text-slate-200 truncate">Alternativa disponible para este perfil</div>
+        </div>
+        <button id="exModalSwitchVariantBtn" class="min-h-[40px] px-3 rounded-xl bg-gold text-bg text-xs font-extrabold shrink-0 active:scale-95 transition">
+          Cambiar variante
+        </button>
+      </div>
+
+      <!-- Animación SVG en grande -->
+      <div id="exModalSvgContainer" class="w-full h-56 bg-bg border border-border rounded-2xl flex items-center justify-center p-3 mb-4"></div>
+
+      <!-- 2 Tips cortos de técnica -->
+      <div class="bg-bg/80 border border-border rounded-2xl p-4 mb-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-gold mb-2">Técnica rápida</h4>
+        <ul id="exModalTips" class="space-y-2 text-sm text-slate-200"></ul>
+      </div>
+
+      <!-- Nota personal del atleta -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Nota personal (solo tuya)</label>
+        <input
+          id="exModalNoteInput"
+          type="text"
+          placeholder="Ej: Asiento en 4, agarre cerrado..."
+          class="w-full min-h-[44px] bg-bg border border-border rounded-xl px-3.5 text-sm text-ink placeholder-slate-500 focus:outline-none focus:border-gold"
+        />
+      </div>
+
+      <!-- Editar series/reps si cambian la rutina -->
+      <div class="border-t border-border pt-4">
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+          Editar repeticiones por serie (separadas por coma)
+        </label>
+        <div class="flex gap-2">
+          <input
+            id="exModalRepsInput"
+            type="text"
+            placeholder="10, 10, 8, 6"
+            class="flex-1 min-h-[44px] bg-bg border border-border rounded-xl px-3.5 text-sm text-ink tabular-nums focus:outline-none focus:border-gold"
+          />
+          <button id="saveExRepsBtn" class="min-h-[44px] px-4 rounded-xl bg-gold text-bg text-xs font-extrabold active:scale-95 transition">
+            Aplicar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: TEMPORIZADOR DE DESCANSO
+       ========================================================= -->
+  <div id="timerModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[420px] bg-card border border-border rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-extrabold text-ink">Temporizador de descanso</h3>
+        <button id="closeTimerModalBtn" class="min-w-[44px] min-h-[44px] rounded-xl bg-bg border border-border flex items-center justify-center text-slate-400 hover:text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="text-center py-4 bg-bg border border-border rounded-2xl mb-4">
+        <div id="timerBigDisplay" class="text-5xl font-extrabold text-ink tabular-nums tracking-tight">01:30</div>
+        <div class="w-4/5 mx-auto h-1.5 bg-card rounded-full overflow-hidden mt-3">
+          <div id="timerBigBar" class="h-full bg-gold transition-all duration-300" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button data-preset="60" class="timer-preset-btn min-h-[44px] rounded-xl bg-bg border border-border text-sm font-bold text-slate-300 hover:border-gold">60s</button>
+        <button data-preset="90" class="timer-preset-btn min-h-[44px] rounded-xl bg-bg border border-gold text-sm font-bold text-gold">90s</button>
+        <button data-preset="120" class="timer-preset-btn min-h-[44px] rounded-xl bg-bg border border-border text-sm font-bold text-slate-300 hover:border-gold">120s</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-3">
+        <button id="timerStartPauseBtn" class="min-h-[48px] rounded-xl bg-gold text-bg text-sm font-extrabold active:scale-95 transition">
+          Iniciar
+        </button>
+        <button id="timerResetBtn" class="min-h-[48px] rounded-xl bg-bg border border-border text-sm font-bold text-ink active:scale-95 transition">
+          Reiniciar
+        </button>
+      </div>
+
+      <label class="flex items-center justify-between gap-2 text-xs text-slate-300 bg-bg/60 border border-border rounded-xl px-3.5 py-2.5 cursor-pointer">
+        <span>Auto-iniciar al marcar una serie ✓</span>
+        <input id="autoTimerToggle" type="checkbox" class="w-5 h-5 accent-[#D4AF37]" />
+      </label>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL DE CONFIRMACIÓN PERSONALIZADO (SIN confirm())
+       ========================================================= -->
+  <div id="confirmModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-card border border-border rounded-2xl p-5 shadow-2xl">
+      <h4 id="confirmTitle" class="text-base font-extrabold text-ink mb-1.5">Confirmar</h4>
+      <p id="confirmMessage" class="text-sm text-slate-400 mb-5"></p>
+      <div class="flex gap-2 justify-end">
+        <button id="confirmCancelBtn" class="min-h-[44px] px-4 rounded-xl bg-bg border border-border text-xs font-bold text-slate-300">Cancelar</button>
+        <button id="confirmOkBtn" class="min-h-[44px] px-4 rounded-xl bg-gold text-bg text-xs font-extrabold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast flotante -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-card border border-gold/60 text-ink text-xs font-bold shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+    Guardado
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // 1. DEFINICIÓN DE LOS 20 EJERCICIOS EXACTOS
+      // =========================================================
+      const DEFAULT_ROUTINES = {
+        day1: {
+          id: 'day1',
+          title: 'Día 1',
+          subtitle: 'Pecho, Bíceps y Gemelos',
+          exercises: [
+            {
+              id: 'ex_1',
+              name: 'Pecho plano',
+              muscle: 'Pecho',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Retraé escápulas, apoyá firmes los pies y bajá la barra controlada al centro del pecho.',
+                'Empujá verticalmente sin despegar glúteos ni cabeza del banco.'
+              ],
+            },
+            {
+              id: 'ex_2',
+              name: 'Pecho declinado',
+              muscle: 'Pecho',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Traba bien las piernas en el rodillo y bajá la barra hacia la parte baja del esternón.',
+                'Mantené los codos a unos 45° respecto al torso para cuidar los hombros.'
+              ],
+            },
+            {
+              id: 'ex_3',
+              name: 'Polea cruzada',
+              muscle: 'Pecho',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Incliná levemente el torso hacia adelante con codos semiflexionados y fijos.',
+                'Cerrá y cruzá suavemente las manos al frente apretando el pectoral 1 segundo.'
+              ],
+            },
+            {
+              id: 'ex_4',
+              name: 'Bíceps barra',
+              muscle: 'Bíceps',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Pegá los codos a los costados del cuerpo y evitá balancear la espalda.',
+                'Controlá la bajada hasta extender casi por completo los brazos.'
+              ],
+            },
+            {
+              id: 'ex_5',
+              name: 'Martillo',
+              muscle: 'Bíceps',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Mantené el agarre neutro (palmas enfrentadas) durante todo el recorrido.',
+                'Subí firme sin despegar los codos del torso para enfocar braquial y antebrazo.'
+              ],
+            },
+            {
+              id: 'ex_6',
+              name: 'Martillo rotación',
+              muscle: 'Bíceps',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Arrancá en agarre martillo y rotá la muñeca hacia arriba (supinación) al subir.',
+                'Apretá el bíceps arriba con el meñique elevado y bajá volviendo a neutro.'
+              ],
+            },
+            {
+              id: 'ex_7',
+              name: 'Gemelos prensa',
+              muscle: 'Gemelos',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Apoyá solo la punta de los pies en el borde inferior con rodillas casi extendidas.',
+                'Hacé una pausa de 1 segundo estirando abajo antes de empujar fuerte.'
+              ],
+            },
+            {
+              id: 'ex_8',
+              name: 'Gemelo de pie',
+              muscle: 'Gemelos',
+              reps: [10, 10, 10, 10],
+              tips: [
+                'Bajá los talones por debajo del escalón para lograr estiramiento completo.',
+                'Subí lo más alto posible sin rebotar y sostené 1 segundo arriba.'
+              ],
+            },
+          ],
+        },
+        day2: {
+          id: 'day2',
+          title: 'Día 2',
+          subtitle: 'Hombros y Piernas',
+          exercises: [
+            {
+              id: 'ex_9',
+              name: 'Prensa',
+              muscle: 'Piernas',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Mantené la zona lumbar y la cadera siempre pegadas al respaldo.',
+                'Empujá con todo el pie y evitá bloquear por completo las rodillas arriba.'
+              ],
+            },
+            {
+              id: 'ex_10',
+              name: 'Cuádriceps',
+              muscle: 'Piernas',
+              reps: [10, 10, 10, 10, 6],
+              tips: [
+                'Alineá la rodilla con el eje de la máquina y sujetate firme de las manijas.',
+                'Extendé completo arriba apretando cuádriceps 1 segundo y bajá lento.'
+              ],
+            },
+            {
+              id: 'ex_11',
+              name: 'Flexora',
+              muscle: 'Piernas',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Mantené la cadera pegada a la camilla sin arquear la espalda baja.',
+                'Llevá los talones hacia los glúteos y controlá el descenso del rodillo.'
+              ],
+            },
+            {
+              id: 'ex_12',
+              name: 'Hombros barra palmas adelante',
+              muscle: 'Hombros',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Activá abdomen y glúteos para no hiperextender la zona lumbar.',
+                'Empujá la barra verticalmente pasando cerca del rostro hasta extender arriba.'
+              ],
+            },
+            {
+              id: 'ex_13',
+              name: 'Vuelos laterales',
+              muscle: 'Hombros',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Elevá las mancuernas liderando con los codos hasta la altura de los hombros.',
+                'Evitá balancearte y bajá lento manteniendo tensión constante.'
+              ],
+            },
+            {
+              id: 'ex_14',
+              name: 'Posteriores de hombros',
+              muscle: 'Hombros',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Incliná el torso a 45°-60° con espalda recta y abrí los brazos hacia los costados.',
+                'Pensá en alejar las mancuernas del cuerpo sin juntar demasiado los omóplatos.'
+              ],
+            },
+          ],
+        },
+        day3: {
+          id: 'day3',
+          title: 'Día 3',
+          subtitle: 'Espalda y Tríceps',
+          exercises: [
+            {
+              id: 'ex_15',
+              slotKey: 'd3_s1',
+              name: 'Espalda en banco con barra',
+              muscle: 'Espalda',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Apoyá firme el pecho en el banco para eliminar el impulso lumbar.',
+                'Tirá la barra llevando los codos hacia atrás y apretando la espalda arriba.'
+              ],
+            },
+            {
+              id: 'ex_16',
+              slotKey: 'd3_s2',
+              name: 'Espalda en banco con mancuernas y brazos abiertos',
+              muscle: 'Espalda',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Con el pecho apoyado, abrí los codos hacia afuera en ángulo amplio.',
+                'Enfocá la contracción en la espalda alta y deltoide posterior.'
+              ],
+            },
+            {
+              id: 'ex_17',
+              name: 'Polea alta muñeca a la cara',
+              muscle: 'Espalda',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Tirá la soga hacia la frente separando las manos con codos altos.',
+                'Rotá externamente al final como haciendo una doble bíceps.'
+              ],
+            },
+            {
+              id: 'ex_18',
+              name: 'Tríceps francés acostado mancuerna',
+              muscle: 'Tríceps',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Mantené los brazos verticales y los codos apuntando al techo sin abrirlos.',
+                'Bajá controlado a los costados/detrás de la cabeza y extendé firme.'
+              ],
+            },
+            {
+              id: 'ex_19',
+              name: 'Trasnuca 1 mano cruzado',
+              muscle: 'Tríceps',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'Mantené el codo apuntando arriba cerca de la cabeza y bajá cruzando hacia el hombro opuesto.',
+                'Extendé el antebrazo completamente arriba sin mover el hombro.'
+              ],
+            },
+            {
+              id: 'ex_20',
+              name: 'Francés en polea',
+              muscle: 'Tríceps',
+              reps: [10, 10, 8, 6],
+              tips: [
+                'De espaldas a la polea con torso inclinado, fijá los codos al lado de la cabeza.',
+                'Extendé la soga hacia adelante separando ligeramente las manos al final.'
+              ],
+            },
+          ],
+        },
+      };
+
+      // Variantes personalizadas por slot (Día 3 Espalda)
+      const VARIANT_EXERCISES = {
+        d3_s1: [
+          DEFAULT_ROUTINES.day3.exercises[0], // ex_15: Espalda en banco con barra
+          {
+            id: 'ex_15_alt',
+            slotKey: 'd3_s1',
+            name: 'Espalda en remo',
+            muscle: 'Espalda',
+            reps: [10, 10, 8, 6],
+            tips: [
+              'Mantené el pecho alto y la espalda neutra sin balancear el torso al tirar.',
+              'Llevá los codos bien atrás pegados al cuerpo y sostené 1 segundo apretando escápulas.'
+            ],
+          },
+        ],
+        d3_s2: [
+          DEFAULT_ROUTINES.day3.exercises[1], // ex_16: Espalda en banco con mancuernas y brazos abiertos
+          {
+            id: 'ex_16_alt',
+            slotKey: 'd3_s2',
+            name: 'Espalda con polea alta',
+            muscle: 'Espalda',
+            reps: [10, 10, 8, 6],
+            tips: [
+              'Sacá pecho, bajá los hombros y tirá la barra hacia la parte alta del pecho llevando los codos abajo.',
+              'Controlá la subida hasta estirar bien los dorsales sin balancear demasiado el torso.'
+            ],
+          },
+        ],
+      };
+
+      // =========================================================
+      // 2. PERSISTENCIA INDEPENDIENTE POR PERFIL EN LOCALSTORAGE
+      // =========================================================
+      const META_KEY = 'gym3x_meta_v2';
+      const profileKey = (uid) => `gym3x_profile_${uid}_v2`;
+
+      const FIXED_PROFILES = [
+        { id: 'p1', name: 'Agustin', color: '#D4AF37' },
+        { id: 'p2', name: 'Leandro', color: '#38BDF8' },
+        { id: 'p3', name: 'Eduardo', color: '#22C55E' },
+      ];
+
+      const DEFAULT_META = {
+        activeProfileId: null,
+        activeTab: 'day1',
+        autoTimer: false,
+        profiles: structuredClone(FIXED_PROFILES),
+      };
+
+      function getDefaultVariantsForProfile(uid) {
+        if (uid === 'p1') {
+          return { d3_s1: 'ex_15_alt', d3_s2: 'ex_16_alt' };
+        }
+        return { d3_s1: 'ex_15', d3_s2: 'ex_16' };
+      }
+
+      function loadMeta() {
+        try {
+          const raw = localStorage.getItem(META_KEY);
+          if (!raw) return structuredClone(DEFAULT_META);
+          const parsed = JSON.parse(raw);
+          return {
+            ...structuredClone(DEFAULT_META),
+            ...parsed,
+            profiles: structuredClone(FIXED_PROFILES),
+          };
+        } catch {
+          return structuredClone(DEFAULT_META);
+        }
+      }
+
+      function saveMeta() {
+        try {
+          localStorage.setItem(META_KEY, JSON.stringify(meta));
+        } catch (e) {
+          console.error('Error guardando meta:', e);
+        }
+      }
+
+      function loadProfileData(uid) {
+        const defaultVariants = getDefaultVariantsForProfile(uid);
+        try {
+          const raw = localStorage.getItem(profileKey(uid));
+          if (!raw) {
+            return {
+              weights: {},
+              checked: {},
+              prs: {},
+              notes: {},
+              customReps: {},
+              variants: defaultVariants,
+              history: [],
+              collapsed: {},
+            };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            weights: parsed.weights || {},
+            checked: parsed.checked || {},
+            prs: parsed.prs || {},
+            notes: parsed.notes || {},
+            customReps: parsed.customReps || {},
+            variants: { ...defaultVariants, ...(parsed.variants || {}) },
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            collapsed: parsed.collapsed || {},
+          };
+        } catch {
+          return {
+            weights: {},
+            checked: {},
+            prs: {},
+            notes: {},
+            customReps: {},
+            variants: defaultVariants,
+            history: [],
+            collapsed: {},
+          };
+        }
+      }
+
+      function saveProfileData(uid, data) {
+        try {
+          localStorage.setItem(profileKey(uid), JSON.stringify(data));
+        } catch (e) {
+          console.error('Error guardando perfil:', e);
+        }
+      }
+
+      let meta = loadMeta();
+      let activeMuscleFilter = 'Todos';
+      let currentModalExerciseId = null;
+
+      function getActiveProfile() {
+        return meta.profiles.find((p) => p.id === meta.activeProfileId) || meta.profiles[0];
+      }
+
+      function resolveDayExercises(day, pData) {
+        return day.exercises.map((ex) => {
+          if (!ex.slotKey || !VARIANT_EXERCISES[ex.slotKey]) return ex;
+          const chosenId = pData.variants[ex.slotKey];
+          const found = VARIANT_EXERCISES[ex.slotKey].find((v) => v.id === chosenId);
+          return found || ex;
+        });
+      }
+
+      function getExerciseReps(ex, pData) {
+        const data = pData || loadProfileData(getActiveProfile().id);
+        return data.customReps[ex.id] && data.customReps[ex.id].length > 0 ? data.customReps[ex.id] : ex.reps;
+      }
+
+      function formatRepsScheme(repsArr) {
+        // Agrupa consecutivos iguales: [10,10,8,6] => "2x10 · 1x8 · 1x6"
+        const parts = [];
+        let i = 0;
+        while (i < repsArr.length) {
+          let count = 1;
+          while (i + count < repsArr.length && repsArr[i + count] === repsArr[i]) count++;
+          parts.push(`${count}x${repsArr[i]}`);
+          i += count;
+        }
+        return parts.join(' · ');
+      }
+
+      function getAllExercises() {
+        return [
+          ...DEFAULT_ROUTINES.day1.exercises,
+          ...DEFAULT_ROUTINES.day2.exercises,
+          ...DEFAULT_ROUTINES.day3.exercises,
+          VARIANT_EXERCISES.d3_s1[1],
+          VARIANT_EXERCISES.d3_s2[1],
+        ];
+      }
+
+      function findExerciseById(id) {
+        return getAllExercises().find((e) => e.id === id) || null;
+      }
+
+      function switchExerciseVariant(slotKey) {
+        const list = VARIANT_EXERCISES[slotKey];
+        if (!list || list.length < 2) return null;
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        const currentId = data.variants[slotKey];
+        const nextEx = list.find((v) => v.id !== currentId) || list[0];
+        data.variants[slotKey] = nextEx.id;
+        saveProfileData(profile.id, data);
+        renderAll();
+        showToast(`Cambiado a: ${nextEx.name}`);
+        return nextEx;
+      }
+
+      // =========================================================
+      // 3. LAS 22 ANIMACIONES SVG ÚNICAS (BLUEPRINT TÉCNICO)
+      // =========================================================
+      function getExerciseSVG(exId) {
+        const eq = '#64748B';
+        const body = '#E2E8F0';
+        const gold = '#D4AF37';
+        const open = `<svg viewBox="0 0 100 100" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">`;
+        const close = `</svg>`;
+
+        const svgs = {
+          // 1. Pecho plano
+          ex_1: `
+            <line x1="16" y1="74" x2="84" y2="74" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="26" y1="74" x2="26" y2="88" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="74" y1="74" x2="74" y2="88" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="25" cy="64" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="32" y1="68" x2="74" y2="68" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="46" cy="65" rx="6" ry="2.5" fill="${gold}" opacity="0.5"/>
+            <path d="M84 48 L84 32 M81 36 L84 32 L87 36" stroke="${gold}" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+            <g class="k-pecho-plano">
+              <line x1="46" y1="68" x2="46" y2="52" stroke="${body}" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="30" y1="50" x2="62" y2="50" stroke="${gold}" stroke-width="3" stroke-linecap="round"/>
+              <rect x="26" y="42" width="5" height="16" rx="2" fill="${gold}"/>
+              <rect x="61" y="42" width="5" height="16" rx="2" fill="${gold}"/>
+            </g>`,
+
+          // 2. Pecho declinado
+          ex_2: `
+            <line x1="18" y1="78" x2="74" y2="58" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="24" y1="78" x2="24" y2="90" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="70" y1="60" x2="70" y2="90" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="76" cy="56" r="3.5" fill="${eq}"/>
+            <circle cx="24" cy="68" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="31" y1="68" x2="68" y2="55" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="68" y1="55" x2="78" y2="66" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-pecho-declinado">
+              <line x1="42" y1="64" x2="42" y2="46" stroke="${body}" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="26" y1="45" x2="58" y2="45" stroke="${gold}" stroke-width="3" stroke-linecap="round"/>
+              <rect x="22" y="38" width="5" height="14" rx="2" fill="${gold}"/>
+              <rect x="57" y="38" width="5" height="14" rx="2" fill="${gold}"/>
+            </g>`,
+
+          // 3. Polea cruzada
+          ex_3: `
+            <line x1="12" y1="12" x2="12" y2="88" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="88" y1="12" x2="88" y2="88" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="15" cy="18" r="3" fill="${gold}"/>
+            <circle cx="85" cy="18" r="3" fill="${gold}"/>
+            <circle cx="50" cy="24" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="50" y1="31" x2="50" y2="62" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="50" y1="62" x2="43" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="62" x2="57" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-polea-l">
+              <line x1="36" y1="38" x2="22" y2="54" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="22" cy="54" r="3.5" fill="${gold}"/>
+              <line x1="15" y1="18" x2="22" y2="54" stroke="${gold}" stroke-width="1.5" stroke-dasharray="2 2"/>
+            </g>
+            <g class="k-polea-r">
+              <line x1="64" y1="38" x2="78" y2="54" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="78" cy="54" r="3.5" fill="${gold}"/>
+              <line x1="85" y1="18" x2="78" y2="54" stroke="${gold}" stroke-width="1.5" stroke-dasharray="2 2"/>
+            </g>`,
+
+          // 4. Bíceps barra
+          ex_4: `
+            <circle cx="46" cy="22" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="46" y1="29" x2="46" y2="62" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="46" y1="62" x2="41" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="46" y1="62" x2="52" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="46" y1="34" x2="50" y2="52" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="49" cy="43" r="3.5" fill="${gold}" opacity="0.55"/>
+            <g class="k-biceps-barra">
+              <line x1="50" y1="52" x2="72" y2="52" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="75" cy="52" r="5.5" fill="${gold}"/>
+            </g>`,
+
+          // 5. Martillo
+          ex_5: `
+            <circle cx="50" cy="22" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="50" y1="29" x2="50" y2="62" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="50" y1="62" x2="44" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="62" x2="56" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="34" x2="54" y2="52" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-martillo-r">
+              <line x1="54" y1="52" x2="74" y2="52" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <rect x="71" y="44" width="7" height="16" rx="2" fill="${gold}"/>
+            </g>`,
+
+          // 6. Martillo rotación
+          ex_6: `
+            <circle cx="46" cy="22" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="46" y1="29" x2="46" y2="62" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="46" y1="62" x2="41" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="46" y1="62" x2="52" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="46" y1="34" x2="50" y2="52" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <path class="k-rot-arrow" d="M68 28 A10 10 0 0 1 78 38" stroke="${gold}" stroke-width="2" stroke-linecap="round"/>
+            <path class="k-rot-arrow" d="M75 36 L78 39 L80 35" stroke="${gold}" stroke-width="2" stroke-linecap="round"/>
+            <g class="k-martillo-rot">
+              <line x1="50" y1="52" x2="70" y2="52" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <rect x="68" y="45" width="7" height="14" rx="2" fill="${gold}"/>
+            </g>`,
+
+          // 7. Gemelos prensa
+          ex_7: `
+            <line x1="18" y1="52" x2="36" y2="78" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="24" cy="48" r="5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="28" y1="54" x2="40" y2="72" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="40" y1="72" x2="68" y2="48" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="58" cy="58" r="3.5" fill="${gold}" opacity="0.6"/>
+            <g class="k-gemelos-prensa">
+              <line x1="62" y1="34" x2="80" y2="52" stroke="${gold}" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="77" cy="39" r="4.5" fill="${gold}"/>
+            </g>`,
+
+          // 8. Gemelo de pie
+          ex_8: `
+            <rect x="28" y="82" width="44" height="8" rx="2" fill="${eq}"/>
+            <g class="k-gemelo-pie">
+              <circle cx="50" cy="22" r="6" stroke="${body}" stroke-width="2.5"/>
+              <line x1="50" y1="29" x2="50" y2="58" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="50" y1="58" x2="46" y2="80" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="50" y1="58" x2="54" y2="80" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="34" y1="32" x2="66" y2="32" stroke="${gold}" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="46" cy="70" r="3" fill="${gold}"/>
+              <circle cx="54" cy="70" r="3" fill="${gold}"/>
+            </g>`,
+
+          // 9. Prensa 45°
+          ex_9: `
+            <line x1="18" y1="50" x2="36" y2="78" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="24" cy="46" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="28" y1="53" x2="40" y2="72" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="k-prensa-sled">
+              <line x1="40" y1="72" x2="60" y2="50" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="54" y1="36" x2="72" y2="54" stroke="${gold}" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="71" cy="40" r="5" fill="${gold}"/>
+            </g>`,
+
+          // 10. Cuádriceps
+          ex_10: `
+            <line x1="26" y1="36" x2="26" y2="62" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="26" y1="62" x2="56" y2="62" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="36" y1="62" x2="36" y2="86" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="34" cy="34" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="34" y1="41" x2="34" y2="58" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="34" y1="58" x2="54" y2="56" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="44" cy="55" rx="6" ry="2.5" fill="${gold}" opacity="0.55"/>
+            <g class="k-cuadriceps">
+              <line x1="54" y1="56" x2="54" y2="82" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="58" cy="78" r="4.5" fill="${gold}"/>
+            </g>`,
+
+          // 11. Flexora
+          ex_11: `
+            <line x1="16" y1="64" x2="70" y2="64" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="26" y1="64" x2="26" y2="84" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="60" y1="64" x2="60" y2="84" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="22" cy="54" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="29" y1="58" x2="60" y2="58" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="48" cy="56" rx="6" ry="2.5" fill="${gold}" opacity="0.55"/>
+            <g class="k-flexora">
+              <line x1="60" y1="58" x2="84" y2="58" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="82" cy="53" r="4.5" fill="${gold}"/>
+            </g>`,
+
+          // 12. Hombros barra palmas adelante
+          ex_12: `
+            <circle cx="50" cy="34" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="50" y1="41" x2="50" y2="72" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="50" y1="72" x2="43" y2="90" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="72" x2="57" y2="90" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-hombros-barra">
+              <line x1="36" y1="46" x2="36" y2="34" stroke="${body}" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="64" y1="46" x2="64" y2="34" stroke="${body}" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="24" y1="34" x2="76" y2="34" stroke="${gold}" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="20" y="28" width="5" height="12" rx="2" fill="${gold}"/>
+              <rect x="75" y="28" width="5" height="12" rx="2" fill="${gold}"/>
+            </g>`,
+
+          // 13. Vuelos laterales
+          ex_13: `
+            <circle cx="50" cy="24" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="50" y1="31" x2="50" y2="66" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="50" y1="66" x2="44" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="66" x2="56" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-vuelos-l">
+              <line x1="42" y1="36" x2="42" y2="62" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="42" cy="64" r="4" fill="${gold}"/>
+            </g>
+            <g class="k-vuelos-r">
+              <line x1="58" y1="36" x2="58" y2="62" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="58" cy="64" r="4" fill="${gold}"/>
+            </g>`,
+
+          // 14. Posteriores de hombros
+          ex_14: `
+            <line x1="38" y1="58" x2="34" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="58" x2="44" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="58" x2="62" y2="38" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="68" cy="33" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <circle cx="58" cy="40" r="3.5" fill="${gold}" opacity="0.6"/>
+            <g class="k-posteriores">
+              <line x1="58" y1="40" x2="58" y2="66" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="58" cy="68" r="4.5" fill="${gold}"/>
+            </g>`,
+
+          // 15. Espalda en banco con barra
+          ex_15: `
+            <line x1="20" y1="52" x2="78" y2="52" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="28" y1="52" x2="28" y2="86" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="70" y1="52" x2="70" y2="86" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="43" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="31" y1="46" x2="72" y2="46" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="k-espalda-barra">
+              <line x1="46" y1="48" x2="46" y2="74" stroke="${body}" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="32" y1="74" x2="60" y2="74" stroke="${gold}" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="32" cy="74" r="4.5" fill="${gold}"/>
+              <circle cx="60" cy="74" r="4.5" fill="${gold}"/>
+            </g>`,
+
+          // 16. Espalda en banco con mancuernas y brazos abiertos
+          ex_16: `
+            <rect x="43" y="34" width="14" height="44" rx="4" stroke="${eq}" stroke-width="2.5"/>
+            <circle cx="50" cy="24" r="6" stroke="${body}" stroke-width="2.5"/>
+            <ellipse cx="50" cy="46" rx="7" ry="4" fill="${gold}" opacity="0.4"/>
+            <g class="k-espalda-abiertos-l">
+              <line x1="46" y1="46" x2="46" y2="72" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="46" cy="74" r="4" fill="${gold}"/>
+            </g>
+            <g class="k-espalda-abiertos-r">
+              <line x1="54" y1="46" x2="54" y2="72" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="54" cy="74" r="4" fill="${gold}"/>
+            </g>`,
+
+          // 17. Polea alta muñeca a la cara (Face Pull)
+          ex_17: `
+            <line x1="14" y1="14" x2="14" y2="88" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="17" cy="24" r="3" fill="${gold}"/>
+            <circle cx="68" cy="28" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="68" y1="35" x2="68" y2="66" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="68" y1="66" x2="62" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="68" y1="66" x2="74" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-facepull">
+              <line x1="17" y1="24" x2="44" y2="30" stroke="${gold}" stroke-width="2" stroke-dasharray="3 2"/>
+              <circle cx="44" cy="30" r="4" fill="${gold}"/>
+              <line x1="44" y1="30" x2="66" y2="38" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            </g>`,
+
+          // 18. Tríceps francés acostado mancuerna
+          ex_18: `
+            <line x1="16" y1="74" x2="84" y2="74" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="26" y1="74" x2="26" y2="88" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="74" y1="74" x2="74" y2="88" stroke="${eq}" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="24" cy="64" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="31" y1="68" x2="74" y2="68" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="38" y1="68" x2="38" y2="42" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-frances-acostado">
+              <line x1="38" y1="42" x2="38" y2="20" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <rect x="33" y="14" width="10" height="6" rx="2" fill="${gold}"/>
+            </g>`,
+
+          // 19. Trasnuca 1 mano cruzado
+          ex_19: `
+            <circle cx="50" cy="34" r="6" stroke="${body}" stroke-width="2.5"/>
+            <line x1="50" y1="41" x2="50" y2="74" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="50" y1="74" x2="44" y2="90" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="50" y1="74" x2="56" y2="90" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="56" y1="44" x2="58" y2="24" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-trasnuca">
+              <line x1="58" y1="24" x2="58" y2="8" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <rect x="53" y="5" width="10" height="5" rx="2" fill="${gold}"/>
+            </g>`,
+
+          // 20. Francés en polea
+          ex_20: `
+            <line x1="14" y1="16" x2="14" y2="88" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="17" cy="40" r="3" fill="${gold}"/>
+            <circle cx="52" cy="32" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="50" y1="39" x2="44" y2="66" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="44" y1="66" x2="38" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <line x1="44" y1="66" x2="54" y2="88" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <g class="k-frances-polea">
+              <line x1="54" y1="30" x2="76" y2="24" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="78" cy="24" r="4" fill="${gold}"/>
+              <line x1="17" y1="40" x2="78" y2="24" stroke="${gold}" stroke-width="1.5" stroke-dasharray="3 2"/>
+            </g>`,
+
+          // 21. Espalda en remo (remo sentado en máquina/polea baja)
+          ex_15_alt: `
+            <line x1="14" y1="18" x2="14" y2="86" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="14" y1="78" x2="86" y2="78" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="28" y1="60" x2="34" y2="78" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="18" cy="54" r="3" fill="${gold}"/>
+            <circle cx="66" cy="28" r="5.5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="66" y1="35" x2="66" y2="66" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="66" y1="66" x2="36" y2="66" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <ellipse cx="64" cy="48" rx="3" ry="6" fill="${gold}" opacity="0.5"/>
+            <g class="k-espalda-remo">
+              <line x1="18" y1="54" x2="42" y2="54" stroke="${gold}" stroke-width="2" stroke-dasharray="3 2"/>
+              <rect x="39" y="49" width="5" height="10" rx="2" fill="${gold}"/>
+              <line x1="42" y1="54" x2="64" y2="44" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            </g>`,
+
+          // 22. Espalda con polea alta (jalón al pecho)
+          ex_16_alt: `
+            <line x1="18" y1="10" x2="82" y2="10" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="50" cy="14" r="3" fill="${gold}"/>
+            <line x1="34" y1="79" x2="66" y2="79" stroke="${eq}" stroke-width="4" stroke-linecap="round"/>
+            <line x1="50" y1="79" x2="50" y2="90" stroke="${eq}" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="50" cy="48" r="5" stroke="${body}" stroke-width="2.5"/>
+            <line x1="50" y1="54" x2="50" y2="77" stroke="${body}" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="41" y1="58" x2="59" y2="58" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="44" cy="65" rx="3" ry="5.5" fill="${gold}" opacity="0.5"/>
+            <ellipse cx="56" cy="65" rx="3" ry="5.5" fill="${gold}" opacity="0.5"/>
+            <line class="k-polea-alta-cable" x1="50" y1="14" x2="50" y2="26" stroke="${gold}" stroke-width="2" stroke-dasharray="3 2"/>
+            <g class="k-espalda-polea-alta">
+              <path d="M24 29 L30 26 L70 26 L76 29" stroke="${gold}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="30" y1="26" x2="36" y2="40" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+              <line x1="70" y1="26" x2="64" y2="40" stroke="${body}" stroke-width="3" stroke-linecap="round"/>
+            </g>`,
+        };
+
+        return open + (svgs[exId] || svgs.ex_1) + close;
+      }
+
+      // =========================================================
+      // 4. RENDERIZADO PRINCIPAL
+      // =========================================================
+      function renderAll() {
+        const profile = getActiveProfile();
+        document.getElementById('activeProfileAvatar').textContent = getInitials(profile.name);
+        document.getElementById('activeProfileAvatar').style.backgroundColor = profile.color;
+        document.getElementById('activeProfileName').textContent = profile.name;
+
+        // Actualizar Bottom Tab Bar
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const active = btn.dataset.tab === meta.activeTab;
+          btn.classList.toggle('bg-gold/15', active);
+          btn.classList.toggle('text-gold', active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+
+        if (meta.activeTab === 'history') {
+          document.getElementById('headerSubtitle').textContent = `Historial y PRs · ${profile.name}`;
+          document.getElementById('dayProgressWrapper').classList.add('hidden');
+          document.getElementById('dayControls').classList.add('hidden');
+          renderHistoryView();
+        } else {
+          const day = DEFAULT_ROUTINES[meta.activeTab] || DEFAULT_ROUTINES.day1;
+          document.getElementById('headerSubtitle').textContent = `${day.title} · ${day.subtitle}`;
+          document.getElementById('dayProgressWrapper').classList.remove('hidden');
+          document.getElementById('dayControls').classList.remove('hidden');
+          renderDayView(day);
+        }
+      }
+
+      function renderDayView(day) {
+        const profile = getActiveProfile();
+        const pData = loadProfileData(profile.id);
+        const dayExercises = resolveDayExercises(day, pData);
+
+        // Calcular progreso total de series del día
+        let totalSets = 0;
+        let doneSets = 0;
+        dayExercises.forEach((ex) => {
+          const reps = getExerciseReps(ex, pData);
+          totalSets += reps.length;
+          const ch = pData.checked[ex.id] || [];
+          doneSets += reps.filter((_, idx) => Boolean(ch[idx])).length;
+        });
+        const pct = totalSets > 0 ? Math.round((doneSets / totalSets) * 100) : 0;
+        document.getElementById('dayProgressLabel').textContent = `${doneSets} / ${totalSets} series completadas`;
+        document.getElementById('dayProgressPct').textContent = `${pct}%`;
+        document.getElementById('dayProgressBar').style.width = `${pct}%`;
+
+        // Filtros de grupo muscular
+        const muscles = ['Todos', ...new Set(dayExercises.map((e) => e.muscle))];
+        if (!muscles.includes(activeMuscleFilter)) activeMuscleFilter = 'Todos';
+        const filterEl = document.getElementById('muscleFilters');
+        filterEl.innerHTML = muscles
+          .map(
+            (m) => `
+          <button
+            data-muscle-filter="${m}"
+            class="min-h-[36px] px-3.5 rounded-full text-xs font-bold border shrink-0 transition ${
+              activeMuscleFilter === m
+                ? 'bg-gold text-bg border-gold'
+                : 'bg-card border-border text-slate-300'
+            }"
+          >
+            ${escapeHtml(m)}
+          </button>
+        `
+          )
+          .join('');
+        filterEl.querySelectorAll('[data-muscle-filter]').forEach((b) => {
+          b.addEventListener('click', () => {
+            activeMuscleFilter = b.dataset.muscleFilter;
+            renderDayView(day);
+          });
+        });
+
+        // Filtrar ejercicios
+        const filtered =
+          activeMuscleFilter === 'Todos'
+            ? dayExercises
+            : dayExercises.filter((e) => e.muscle === activeMuscleFilter);
+
+        const container = document.getElementById('viewContainer');
+        container.innerHTML =
+          filtered
+            .map((ex) => {
+              const reps = getExerciseReps(ex, pData);
+              const weights = pData.weights[ex.id] || [];
+              const checked = pData.checked[ex.id] || [];
+              const pr = pData.prs[ex.id] || 0;
+              const allDone = reps.length > 0 && reps.every((_, idx) => Boolean(checked[idx]));
+              const isCollapsed = Boolean(pData.collapsed[ex.id]);
+              const hasVariant = Boolean(ex.slotKey && VARIANT_EXERCISES[ex.slotKey]);
+
+              // Filas de series piramidales
+              const setsHtml = reps
+                .map((repCount, idx) => {
+                  const wVal = weights[idx] !== undefined ? weights[idx] : '';
+                  const isDone = Boolean(checked[idx]);
+                  return `
+                  <div class="flex items-center gap-1.5 py-1.5 border-t border-border/50 first:border-t-0">
+                    <div class="w-14 shrink-0">
+                      <span class="text-[11px] font-bold text-slate-400">S${idx + 1}</span>
+                      <span class="ml-1 text-xs font-extrabold text-ink tabular-nums">${repCount}r</span>
+                    </div>
+
+                    <div class="flex items-center gap-1 flex-1 justify-center">
+                      <button
+                        data-step-ex="${ex.id}"
+                        data-step-idx="${idx}"
+                        data-step-val="-2.5"
+                        class="min-w-[40px] min-h-[40px] rounded-xl bg-bg border border-border text-xs font-extrabold text-slate-200 active:scale-90 transition"
+                        aria-label="Restar 2.5 kg"
+                      >-2.5</button>
+
+                      <div class="relative flex-1 max-w-[82px]">
+                        <input
+                          type="number"
+                          inputmode="decimal"
+                          step="0.5"
+                          min="0"
+                          placeholder="0"
+                          value="${wVal}"
+                          data-weight-ex="${ex.id}"
+                          data-weight-idx="${idx}"
+                          class="w-full min-h-[40px] bg-bg border border-border rounded-xl text-center font-extrabold text-ink tabular-nums focus:outline-none focus:border-gold pr-4"
+                        />
+                        <span class="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500 pointer-events-none">kg</span>
+                      </div>
+
+                      <button
+                        data-step-ex="${ex.id}"
+                        data-step-idx="${idx}"
+                        data-step-val="2.5"
+                        class="min-w-[40px] min-h-[40px] rounded-xl bg-bg border border-border text-xs font-extrabold text-slate-200 active:scale-90 transition"
+                        aria-label="Sumar 2.5 kg"
+                      >+2.5</button>
+                    </div>
+
+                    <button
+                      data-check-ex="${ex.id}"
+                      data-check-idx="${idx}"
+                      class="min-w-[44px] min-h-[44px] rounded-xl border font-extrabold text-base flex items-center justify-center active:scale-90 transition shrink-0 ${
+                        isDone
+                          ? 'bg-emeraldGym border-emeraldGym text-bg'
+                          : 'bg-bg border-border text-slate-500'
+                      }"
+                      aria-label="Marcar serie ${idx + 1}"
+                    >✓</button>
+                  </div>
+                `;
+                })
+                .join('');
+
+              return `
+              <article class="bg-card border ${allDone ? 'border-emeraldGym/50' : 'border-border'} rounded-2xl p-3.5 shadow-lg transition">
+                <!-- Cabecera de tarjeta -->
+                <div class="flex items-start gap-3">
+                  <button
+                    data-open-ex="${ex.id}"
+                    class="w-16 h-16 rounded-xl bg-bg border border-border p-1 shrink-0 active:scale-95 transition"
+                    aria-label="Ver animación de ${escapeHtml(ex.name)}"
+                  >
+                    ${getExerciseSVG(ex.id)}
+                  </button>
+
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-[10px] font-bold uppercase tracking-wider text-gold">${escapeHtml(ex.muscle)}</span>
+                      <div class="flex items-center gap-1.5">
+                        ${
+                          pr > 0
+                            ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold tabular-nums">PR ${pr} kg</span>`
+                            : ''
+                        }
+                        <button
+                          data-collapse-ex="${ex.id}"
+                          class="text-[11px] font-bold text-slate-400 px-1.5 py-0.5 rounded-lg bg-bg border border-border"
+                          aria-label="Colapsar o expandir"
+                        >${isCollapsed ? 'Abrir' : 'Ocultar'}</button>
+                      </div>
+                    </div>
+
+                    <h2 class="text-[15px] font-extrabold text-ink leading-snug mt-0.5">${escapeHtml(ex.name)}</h2>
+                    <div class="flex items-center flex-wrap gap-1.5 mt-1">
+                      <p class="text-[11px] text-slate-400 tabular-nums">${formatRepsScheme(reps)}</p>
+                      ${
+                        hasVariant
+                          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gold/10 border border-gold/30 text-gold">Perfil: ${escapeHtml(profile.name)}</span>
+                             <button
+                               data-switch-slot="${ex.slotKey}"
+                               class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-bg border border-border text-slate-200 hover:border-gold active:scale-95 transition"
+                             >Cambiar variante</button>`
+                          : ''
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Series -->
+                <div class="${isCollapsed ? 'hidden' : 'mt-3'}">
+                  ${setsHtml}
+                </div>
+              </article>
+            `;
+            })
+            .join('') +
+          `
+          <!-- Botón Finalizar Entrenamiento -->
+          <div class="pt-2 pb-4">
+            <button
+              id="finishWorkoutBtn"
+              class="w-full min-h-[52px] rounded-2xl bg-gold text-bg font-extrabold text-sm shadow-xl active:scale-[0.98] transition flex items-center justify-center gap-2"
+            >
+              <span>Finalizar entrenamiento (${escapeHtml(day.title)})</span>
+            </button>
+            <p class="text-[11px] text-slate-500 text-center mt-2">
+              Guarda la sesión en tu Historial y desmarca los checks manteniendo tus últimos pesos.
+            </p>
+          </div>
+        `;
+
+        // Eventos de tarjetas
+        container.querySelectorAll('[data-open-ex]').forEach((btn) => {
+          btn.addEventListener('click', () => openExerciseModal(btn.dataset.openEx));
+        });
+
+        container.querySelectorAll('[data-switch-slot]').forEach((btn) => {
+          btn.addEventListener('click', () => switchExerciseVariant(btn.dataset.switchSlot));
+        });
+
+        container.querySelectorAll('[data-collapse-ex]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const exId = btn.dataset.collapseEx;
+            const data = loadProfileData(profile.id);
+            data.collapsed[exId] = !data.collapsed[exId];
+            saveProfileData(profile.id, data);
+            renderDayView(day);
+          });
+        });
+
+        container.querySelectorAll('[data-step-ex]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const exId = btn.dataset.stepEx;
+            const idx = parseInt(btn.dataset.stepIdx, 10);
+            const delta = parseFloat(btn.dataset.stepVal);
+            updateSetWeight(exId, idx, delta, true);
+          });
+        });
+
+        container.querySelectorAll('[data-weight-ex]').forEach((inp) => {
+          inp.addEventListener('change', () => {
+            const exId = inp.dataset.weightEx;
+            const idx = parseInt(inp.dataset.weightIdx, 10);
+            const val = parseFloat(inp.value);
+            updateSetWeight(exId, idx, isNaN(val) ? 0 : Math.max(0, val), false);
+          });
+        });
+
+        container.querySelectorAll('[data-check-ex]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const exId = btn.dataset.checkEx;
+            const idx = parseInt(btn.dataset.checkIdx, 10);
+            toggleSetCheck(exId, idx);
+          });
+        });
+
+        document.getElementById('finishWorkoutBtn')?.addEventListener('click', () => finishWorkout(day));
+      }
+
+      function updateSetWeight(exId, setIdx, valueOrDelta, isDelta) {
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        if (!data.weights[exId]) data.weights[exId] = [];
+        const current = parseFloat(data.weights[exId][setIdx]) || 0;
+        const next = isDelta ? Math.max(0, +(current + valueOrDelta).toFixed(2)) : Math.max(0, +valueOrDelta.toFixed(2));
+        data.weights[exId][setIdx] = next;
+
+        // Actualizar PR si corresponde
+        const prevPR = data.prs[exId] || 0;
+        if (next > prevPR) {
+          data.prs[exId] = next;
+          showToast(`¡Nuevo PR! ${next} kg`);
+        }
+
+        saveProfileData(profile.id, data);
+        renderDayView(DEFAULT_ROUTINES[meta.activeTab]);
+      }
+
+      function toggleSetCheck(exId, setIdx) {
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        if (!data.checked[exId]) data.checked[exId] = [];
+        const nowChecked = !data.checked[exId][setIdx];
+        data.checked[exId][setIdx] = nowChecked;
+        saveProfileData(profile.id, data);
+        renderDayView(DEFAULT_ROUTINES[meta.activeTab]);
+
+        if (nowChecked && meta.autoTimer) {
+          resetAndStartTimer();
+          showToast(`Descanso iniciado (${timerTotal}s)`);
+        }
+      }
+
+      function finishWorkout(day) {
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        const dayExercises = resolveDayExercises(day, data);
+
+        // Calcular volumen total levantado (kg * reps) de las series marcadas
+        let totalVolume = 0;
+        let completedSets = 0;
+        const summaryExercises = [];
+
+        dayExercises.forEach((ex) => {
+          const reps = getExerciseReps(ex, data);
+          const weights = data.weights[ex.id] || [];
+          const checked = data.checked[ex.id] || [];
+          let maxW = 0;
+          reps.forEach((r, idx) => {
+            if (checked[idx]) {
+              const w = parseFloat(weights[idx]) || 0;
+              totalVolume += w * r;
+              completedSets++;
+              if (w > maxW) maxW = w;
+            }
+          });
+          if (maxW > 0) summaryExercises.push({ name: ex.name, maxWeight: maxW });
+        });
+
+        showConfirmModal(
+          `Finalizar ${day.title}`,
+          `Se guardará esta sesión (${completedSets} series · ${Math.round(totalVolume).toLocaleString('es-UY')} kg de volumen) en el historial de ${profile.name}. Tus pesos quedarán guardados para la próxima semana.`,
+          () => {
+            data.history.unshift({
+              id: 's_' + Date.now(),
+              date: new Date().toISOString(),
+              dayTitle: day.title,
+              daySubtitle: day.subtitle,
+              completedSets,
+              totalVolume: Math.round(totalVolume),
+              exercises: summaryExercises,
+            });
+            if (data.history.length > 60) data.history = data.history.slice(0, 60);
+
+            // Desmarcar checks del día manteniendo pesos
+            dayExercises.forEach((ex) => {
+              data.checked[ex.id] = [];
+              data.collapsed[ex.id] = false;
+            });
+
+            saveProfileData(profile.id, data);
+            renderAll();
+            showToast('Entrenamiento guardado en Historial');
+          }
+        );
+      }
+
+      // =========================================================
+      // 5. VISTA HISTORIAL Y RÉCORDS PERSONALES (PRs)
+      // =========================================================
+      function renderHistoryView() {
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        const container = document.getElementById('viewContainer');
+
+        // PRs con peso > 0
+        const prItems = getAllExercises()
+          .map((ex) => ({ ex, pr: data.prs[ex.id] || 0 }))
+          .filter((item) => item.pr > 0);
+
+        const prsHtml =
+          prItems.length === 0
+            ? `<p class="text-xs text-slate-500">Todavía no registraste pesos en este perfil.</p>`
+            : `<div class="grid grid-cols-2 gap-2">
+                ${prItems
+                  .map(
+                    ({ ex, pr }) => `
+                  <div class="bg-bg border border-border rounded-xl p-2.5">
+                    <div class="text-[10px] font-bold text-slate-400 truncate">${escapeHtml(ex.muscle)}</div>
+                    <div class="text-xs font-bold text-ink truncate mt-0.5">${escapeHtml(ex.name)}</div>
+                    <div class="text-sm font-extrabold text-gold tabular-nums mt-1">${pr} kg</div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>`;
+
+        const historyHtml =
+          data.history.length === 0
+            ? `<div class="bg-card border border-border rounded-2xl p-6 text-center text-xs text-slate-400">
+                 Aún no finalizaste ningún entrenamiento. Al terminar tu rutina, tocá <strong>Finalizar entrenamiento</strong>.
+               </div>`
+            : data.history
+                .map((h) => {
+                  const dateStr = new Date(h.date).toLocaleDateString('es-UY', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric',
+                  });
+                  return `
+                  <div class="bg-card border border-border rounded-2xl p-4">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-sm font-extrabold text-ink">${escapeHtml(h.dayTitle)}</span>
+                      <span class="text-[11px] font-semibold text-slate-400">${dateStr}</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mb-2">${escapeHtml(h.daySubtitle)}</div>
+                    <div class="flex items-center gap-3 text-xs font-bold tabular-nums">
+                      <span class="text-emeraldGym">${h.completedSets} series</span>
+                      <span class="text-gold">${Number(h.totalVolume).toLocaleString('es-UY')} kg volumen</span>
+                    </div>
+                  </div>
+                `;
+                })
+                .join('');
+
+        container.innerHTML = `
+          <section class="bg-card border border-border rounded-2xl p-4">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-gold mb-3">Récords Personales (PR) · ${escapeHtml(profile.name)}</h2>
+            ${prsHtml}
+          </section>
+
+          <section class="space-y-2.5">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">Sesiones finalizadas</h2>
+            ${historyHtml}
+          </section>
+        `;
+      }
+
+      // =========================================================
+      // 6. MODALES (PERFILES, EJERCICIO, TEMPORIZADOR)
+      // =========================================================
+      function openProfileModal(forceChoice = false) {
+        const list = document.getElementById('profilesList');
+        const activeId = meta.activeProfileId;
+
+        list.innerHTML = meta.profiles
+          .map((p) => {
+            const isActive = p.id === activeId;
+            return `
+            <button
+              data-select-profile="${p.id}"
+              class="w-full flex items-center gap-3 text-left min-h-[60px] bg-bg border ${isActive ? 'border-gold' : 'border-border'} hover:border-gold/70 rounded-2xl p-3 active:scale-[0.98] transition"
+            >
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center font-extrabold text-sm text-bg shrink-0" style="background-color: ${p.color}">
+                ${getInitials(p.name)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-extrabold text-ink truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[11px] text-slate-400">${isActive ? 'Perfil activo' : 'Tocar para ingresar'}</div>
+              </div>
+              ${isActive ? '<span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold shrink-0">Activo</span>' : ''}
+            </button>
+          `;
+          })
+          .join('');
+
+        list.querySelectorAll('[data-select-profile]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            meta.activeProfileId = btn.dataset.selectProfile;
+            saveMeta();
+            closeProfileModal();
+            renderAll();
+            showToast(`Perfil activo: ${getActiveProfile().name}`);
+          });
+        });
+
+        document.getElementById('closeProfileModalBtn').classList.toggle('hidden', forceChoice && !meta.activeProfileId);
+        const modal = document.getElementById('profileModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeProfileModal() {
+        const modal = document.getElementById('profileModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function openExerciseModal(exId) {
+        const ex = findExerciseById(exId);
+        if (!ex) return;
+        currentModalExerciseId = exId;
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        const reps = getExerciseReps(ex, data);
+
+        document.getElementById('exModalMuscle').textContent = ex.muscle;
+        document.getElementById('exModalTitle').textContent = ex.name;
+        document.getElementById('exModalScheme').textContent = formatRepsScheme(reps);
+        document.getElementById('exModalSvgContainer').innerHTML = `<div class="w-48 h-48">${getExerciseSVG(ex.id)}</div>`;
+        document.getElementById('exModalTips').innerHTML = ex.tips
+          .map((t) => `<li class="flex items-start gap-2"><span class="text-gold">•</span><span>${escapeHtml(t)}</span></li>`)
+          .join('');
+        document.getElementById('exModalNoteInput').value = data.notes[exId] || '';
+        document.getElementById('exModalRepsInput').value = reps.join(', ');
+
+        // Mostrar selector de variante si corresponde
+        const variantBox = document.getElementById('exModalVariantBox');
+        if (ex.slotKey && VARIANT_EXERCISES[ex.slotKey]) {
+          const alt = VARIANT_EXERCISES[ex.slotKey].find((v) => v.id !== ex.id);
+          document.getElementById('exModalVariantSub').textContent = alt ? `Otra opción: ${alt.name}` : 'Alternativa disponible';
+          variantBox.dataset.slotKey = ex.slotKey;
+          variantBox.classList.remove('hidden');
+        } else {
+          variantBox.classList.add('hidden');
+        }
+
+        const modal = document.getElementById('exerciseModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeExerciseModal() {
+        const modal = document.getElementById('exerciseModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        currentModalExerciseId = null;
+      }
+
+      // =========================================================
+      // 7. TEMPORIZADOR DE DESCANSO (WEB AUDIO + VIBRATE)
+      // =========================================================
+      let timerTotal = 90;
+      let timerRemaining = 90;
+      let timerInterval = null;
+
+      function updateTimerUI() {
+        const m = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
+        const s = String(timerRemaining % 60).padStart(2, '0');
+        const txt = `${m}:${s}`;
+        document.getElementById('timerBigDisplay').textContent = txt;
+        document.getElementById('timerBigBar').style.width = `${(timerRemaining / timerTotal) * 100}%`;
+        document.getElementById('timerStartPauseBtn').textContent = timerInterval ? 'Pausar' : 'Iniciar';
+        document.getElementById('timerFabText').textContent = timerInterval ? txt : 'Descanso';
+      }
+
+      function setTimerPreset(sec) {
+        stopTimer();
+        timerTotal = sec;
+        timerRemaining = sec;
+        document.querySelectorAll('.timer-preset-btn').forEach((b) => {
+          const active = parseInt(b.dataset.preset, 10) === sec;
+          b.classList.toggle('border-gold', active);
+          b.classList.toggle('text-gold', active);
+          b.classList.toggle('border-border', !active);
+          b.classList.toggle('text-slate-300', !active);
+        });
+        updateTimerUI();
+      }
+
+      function startTimer() {
+        if (timerRemaining <= 0) timerRemaining = timerTotal;
+        if (timerInterval) return;
+        document.getElementById('timerFabBtn').classList.remove('timer-finished');
+        timerInterval = setInterval(() => {
+          timerRemaining--;
+          updateTimerUI();
+          if (timerRemaining <= 0) {
+            stopTimer();
+            document.getElementById('timerFabBtn').classList.add('timer-finished');
+            playBeep();
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+            showToast('¡Descanso terminado! A darle');
+          }
+        }, 1000);
+        updateTimerUI();
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        updateTimerUI();
+      }
+
+      function resetAndStartTimer() {
+        stopTimer();
+        timerRemaining = timerTotal;
+        startTimer();
+      }
+
+      function playBeep() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.5);
+        } catch {}
+      }
+
+      // =========================================================
+      // 8. HELPERS Y EVENTOS GLOBALES
+      // =========================================================
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0');
+        el.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('opacity-100');
+          el.classList.add('opacity-0');
+        }, 2300);
+      }
+
+      let confirmCb = null;
+      function showConfirmModal(title, msg, cb) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = msg;
+        confirmCb = cb;
+        const m = document.getElementById('confirmModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+
+      function closeConfirmModal() {
+        const m = document.getElementById('confirmModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+        confirmCb = null;
+      }
+
+      function getInitials(name) {
+        return (name || '?').trim().split(/\s+/).slice(0, 2).map((w) => (w[0] || '').toUpperCase()).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Bottom Tab Bar
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          meta.activeTab = btn.dataset.tab;
+          activeMuscleFilter = 'Todos';
+          saveMeta();
+          renderAll();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Modales
+      document.getElementById('openProfileModalBtn').addEventListener('click', () => openProfileModal(false));
+      document.getElementById('closeProfileModalBtn').addEventListener('click', closeProfileModal);
+      document.getElementById('closeExerciseModalBtn').addEventListener('click', closeExerciseModal);
+      document.getElementById('exModalSwitchVariantBtn').addEventListener('click', () => {
+        const slotKey = document.getElementById('exModalVariantBox').dataset.slotKey;
+        if (!slotKey) return;
+        const nextEx = switchExerciseVariant(slotKey);
+        if (nextEx) openExerciseModal(nextEx.id);
+      });
+
+      // Auto-guardar nota personal
+      document.getElementById('exModalNoteInput').addEventListener('change', (e) => {
+        if (!currentModalExerciseId) return;
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        data.notes[currentModalExerciseId] = e.target.value.trim();
+        saveProfileData(profile.id, data);
+        showToast('Nota guardada');
+      });
+
+      // Guardar edición de reps (independiente por perfil)
+      document.getElementById('saveExRepsBtn').addEventListener('click', () => {
+        if (!currentModalExerciseId) return;
+        const raw = document.getElementById('exModalRepsInput').value;
+        const parsed = raw
+          .split(',')
+          .map((x) => parseInt(x.trim(), 10))
+          .filter((n) => !isNaN(n) && n > 0 && n <= 100);
+        if (parsed.length === 0) {
+          showToast('Ingresá números válidos, ej: 10, 10, 8, 6');
+          return;
+        }
+        const profile = getActiveProfile();
+        const data = loadProfileData(profile.id);
+        data.customReps[currentModalExerciseId] = parsed;
+        saveProfileData(profile.id, data);
+        document.getElementById('exModalScheme').textContent = formatRepsScheme(parsed);
+        renderAll();
+        showToast('Series actualizadas para tu perfil');
+      });
+
+      // Temporizador modal
+      document.getElementById('timerFabBtn').addEventListener('click', () => {
+        document.getElementById('autoTimerToggle').checked = Boolean(meta.autoTimer);
+        const m = document.getElementById('timerModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      });
+      document.getElementById('closeTimerModalBtn').addEventListener('click', () => {
+        const m = document.getElementById('timerModal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      });
+      document.querySelectorAll('.timer-preset-btn').forEach((b) => {
+        b.addEventListener('click', () => setTimerPreset(parseInt(b.dataset.preset, 10)));
+      });
+      document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
+        if (timerInterval) stopTimer();
+        else startTimer();
+      });
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        stopTimer();
+        timerRemaining = timerTotal;
+        updateTimerUI();
+      });
+      document.getElementById('autoTimerToggle').addEventListener('change', (e) => {
+        meta.autoTimer = e.target.checked;
+        saveMeta();
+      });
+
+      // Confirm modal
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirmOkBtn').addEventListener('click', () => {
+        if (typeof confirmCb === 'function') confirmCb();
+        closeConfirmModal();
+      });
+
+      // Inicialización
+      updateTimerUI();
+      renderAll();
+      if (!meta.activeProfileId) {
+        openProfileModal(true);
+      }
+    })();
+  </script>
+</body>
+</html>
